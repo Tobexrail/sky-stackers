@@ -1,0 +1,32 @@
+; Engine configuration file.
+; SKY STACKERS — Cloud9 x JetBrains Hackathon 2026, Category 3 (Event Mini Game).
+; Godot 4.7.2, GDScript. Stage 1: core stacking mechanic only.
+; All art drawn in code; no external assets. Web export (single-threaded) is the primary target.
+
+config_version=5
+
+[application]
+
+config/name="SkyStackers"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/resizable=true
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=false
+pointing/emulate_mouse_from_touch=true
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.239, 0.561, 0.82, 1)
