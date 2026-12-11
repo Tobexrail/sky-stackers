@@ -1,0 +1,6 @@
+.godot/
+export/
+*.tmp
+*.log
+.idea/workspace.xml
+.idea/shelf/
