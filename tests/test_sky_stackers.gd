@@ -74,6 +74,7 @@ func run_tests() -> void:
 	await test_audio_cues()
 	await test_audio_main_wiring()
 	await test_audio_pause()
+	await test_dec13_cosmetic_fixes()
 
 
 # --- StackMath.grade_for_offset boundaries (base width 280: Stage 1 values) ---
@@ -1935,4 +1936,21 @@ func test_audio_pause() -> bool:
 	DirAccess.remove_absolute(GameConfig.SETTINGS_PATH)
 	SaveManager.save_best(0, 0, 0)
 	SaveManager.save_progress(true)
+	return true
+
+
+# --- 13 Dec cosmetic fixes: power-up label contrast + leaderboard glyph ---
+func test_dec13_cosmetic_fixes() -> bool:
+	var hud := Hud.new()
+	root.add_child(hud)
+	await process_frame
+	for btn in [hud._slow_mo_button, hud._width_button]:
+		check(btn != null and btn.text != "", "dec13: power-up button has a label (%s)" % (btn.text if btn != null else "null"))
+		check(btn.disabled, "dec13: %s disabled at 0 charges" % btn.text)
+		var col: Color = btn.get_theme_color("font_disabled_color")
+		check(col.get_luminance() > 0.75, "dec13: %s disabled label is bright (luminance %.2f)" % [btn.text, col.get_luminance()])
+	hud.queue_free()
+	var src := FileAccess.get_file_as_string("res://scripts/menus.gd")
+	check(src.contains("* BEST"), "dec13: leaderboard BEST marker uses supported * glyph")
+	check(not src.contains(char(0x2605)), "dec13: no unsupported star glyph in menus.gd")
 	return true

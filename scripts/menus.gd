@@ -407,7 +407,9 @@ func _refresh_leaderboard_rows() -> void:
 		row.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		if i == _lb_highlight:
 			row.add_theme_color_override("font_color", GameConfig.PERFECT_TEXT_COLOR)
-			row.text += "   ★ BEST"
+			# 13 Dec fix: the star glyph is not in the default font (tofu box in
+			# the final play-test); "*" renders everywhere.
+			row.text += "   * BEST"
 
 
 # ---------------------------------------------------------------- settings

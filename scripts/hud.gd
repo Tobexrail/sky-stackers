@@ -379,6 +379,13 @@ func _make_powerup_button(top_y: float, on_pressed: Callable) -> Button:
 	var btn := Button.new()
 	btn.focus_mode = Control.FOCUS_NONE
 	btn.add_theme_font_size_override("font_size", int(round(20.0 * _s)))
+	# 13 Dec fix: at 0 charges these buttons are disabled, and the
+	# default disabled font colour is grey-blue on the blue button —
+	# near-invisible at desktop widths (read as blank rectangles in
+	# the final play-test). Keep the label clearly readable while
+	# still looking dimmer than an enabled button.
+	btn.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0))
+	btn.add_theme_color_override("font_disabled_color", Color(0.88, 0.94, 1.0, 0.92))
 	btn.anchor_left = 1.0
 	btn.anchor_right = 1.0
 	btn.offset_left = -206.0 * _s
