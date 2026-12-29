@@ -2,7 +2,7 @@
 
 *For the Best AI-Powered Workflow Story bonus. This is an honest account of how Sky Stackers was built by a human directing an AI agent — what each side actually did, how the work was verified, and where the workflow's limits showed.*
 
-**Play:** https://sky-stackers.netlify.app · **Code:** https://github.com/Tobexrail/sky-stackers · **Video:** [DEMO_VIDEO_URL]
+**Play:** https://sky-stackers.pages.dev · **Code:** https://github.com/Tobexrail/sky-stackers · **Video:** https://youtu.be/xnUpiZ-F0_U
 
 ## The setup
 
@@ -69,3 +69,11 @@ Test-harness bugs were treated as seriously as game bugs and labelled honestly: 
 A complete one-button arcade game in a single link — menu, tutorial, combo scoring, special platforms, power-ups, a day-to-night Sky World, pause, results, local Top 10 leaderboard, settings, and fully procedural music and sound — with all art drawn in code, all audio synthesised in code, 817 headless tests, and desktop + mobile browser regression at every stage. No invented traction, users, or testimonials are claimed anywhere in the submission materials; every number in them traces back to the build notes.
 
 The transferable lesson: an AI agent is most useful not when it is trusted, but when it is **gated** — small scopes, explicit approval, evidence before claims, and a human who keeps the judgement calls. Sky Stackers is the fourth game this workflow built. It is the first one that survived being played.
+
+## JetBrains in the workflow
+
+JetBrains tooling was in the loop from day one. IntelliJ IDEA Ultimate 2026.3.1 first opened and indexed the project on 7 December 2026 and generated the genuine `.idea/` configuration committed in this repository. Rider 2026.3.1, with its bundled Godot/GDScript plugins, provided real GDScript syntax highlighting and was activated under the hackathon All Products Pack licence on 8 December 2026. The honest limit is part of the story: IDEA has no GDScript plugin, so `.gd` files are plain text there; Rider is the Godot-capable IDE. Full evidence is in `jetbrains-tool-usage.md`.
+
+## Final polish, 13 December 2026
+
+After submission preparation, Tobex chose to fix two cosmetic issues rather than ship as-is: power-up button labels were made readable at desktop width and a missing leaderboard glyph was replaced. The final build passed **825 headless tests** with desktop and mobile regression clean, and the submission links were later switched to the Cloudflare Pages copy at https://sky-stackers.pages.dev.
